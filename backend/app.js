@@ -28,10 +28,35 @@ const app = express();
 // Trust Vercel / reverse proxy headers for rate limiting & secure cookies
 app.set('trust proxy', 1);
 
-const allowedOrigins = env.clientUrl
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://my-portfolio-frontend-vzr9.vercel.app',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
+
+const envOrigins = env.clientUrl
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes('*')) {
+      return callback(null, true);
+    }
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalized)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  credentials: true,
+  optionsSuccessStatus: 204,
+};
 
 app.use(
   helmet({
@@ -39,21 +64,8 @@ app.use(
   })
 );
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes('*')) {
-        return callback(null, true);
-      }
-      const normalized = origin.replace(/\/+$/, '');
-      if (allowedOrigins.includes(normalized)) {
-        return callback(null, true);
-      }
-      return callback(null, false);
-    },
-    credentials: true,
-  })
-);
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
@@ -84,7 +96,7 @@ const ensureDbMiddleware = async (req, res, next) => {
   }
 };
 
-// Root status route (prevents 404 when visiting deployment root)
+// Root status route
 app.get('/', (req, res) => {
   res.json({
     success: true,
@@ -97,13 +109,26 @@ app.get('/', (req, res) => {
   });
 });
 
-// Health check
-app.get('/api/health', (req, res) => {
+// Health check (also verifies live MongoDB connectivity)
+app.get('/api/health', async (req, res) => {
+  let dbConnected = mongoose.connection.readyState === 1;
+  let dbError = null;
+  if (!dbConnected && env.mongoUri) {
+    try {
+      await connectDB();
+      dbConnected = mongoose.connection.readyState === 1;
+    } catch (err) {
+      dbError = err.message;
+    }
+  }
+
   res.json({
     success: true,
     status: 'ok',
+    dbConnected,
     dbState: mongoose.connection.readyState,
     hasMongoUri: Boolean(env.mongoUri),
+    ...(dbError ? { dbError } : {}),
     timestamp: new Date().toISOString(),
   });
 });
