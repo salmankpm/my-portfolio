@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F8F8F8"/>
+  <rect x="52" y="48" width="696" height="404" rx="24" fill="#FFFFFF" stroke="#EEEEEE" stroke-width="2"/>
+  <rect x="52" y="48" width="696" height="64" rx="24" fill="#171717"/>
+  <rect x="86" y="68" width="44" height="26" rx="7" fill="#E63946"/>
+  <polygon points="104,75 104,87 116,81" fill="#FFFFFF"/>
+  <rect x="220" y="68" width="360" height="26" rx="13" fill="#2A2A2A"/>
+  <rect x="86" y="138" width="120" height="280" rx="14" fill="#F8F8F8"/>
+  <rect x="102" y="160" width="88" height="12" rx="6" fill="#E63946"/>
+  <rect x="102" y="188" width="76" height="10" rx="5" fill="#D4D4D4"/>
+  <rect x="102" y="212" width="84" height="10" rx="5" fill="#D4D4D4"/>
+  <rect x="102" y="236" width="68" height="10" rx="5" fill="#D4D4D4"/>
+  <rect x="228" y="138" width="234" height="128" rx="14" fill="#171717"/>
+  <polygon points="335,186 335,218 362,202" fill="#E63946"/>
+  <rect x="480" y="138" width="234" height="128" rx="14" fill="#EEEEEE"/>
+  <rect x="228" y="284" width="234" height="128" rx="14" fill="#EEEEEE"/>
+  <rect x="480" y="284" width="234" height="128" rx="14" fill="#E63946" fill-opacity="0.12"/>
+  <text x="597" y="346" text-anchor="middle" fill="#171717" font-family="Arial, sans-serif" font-size="18" font-weight="800">YouTube UI Clone</text>
+  <text x="597" y="370" text-anchor="middle" fill="#C1121F" font-family="Arial, sans-serif" font-size="13" font-weight="700">HTML5 &amp; CSS3 Grid</text>
+</svg>

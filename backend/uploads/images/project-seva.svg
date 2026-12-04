@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F8F8F8"/>
+  <circle cx="680" cy="410" r="180" fill="#E63946" fill-opacity="0.12"/>
+  <rect x="56" y="52" width="688" height="396" rx="24" fill="#FFFFFF" stroke="#EEEEEE" stroke-width="2"/>
+  <rect x="92" y="88" width="160" height="28" rx="14" fill="#E63946" fill-opacity="0.12"/>
+  <text x="172" y="107" text-anchor="middle" fill="#C1121F" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1">MARKETPLACE</text>
+  <text x="92" y="170" fill="#171717" font-family="Arial, sans-serif" font-size="40" font-weight="800">Seva Market Price</text>
+  <text x="92" y="206" fill="#525252" font-family="Arial, sans-serif" font-size="18">Local Services Booking &amp; Worker Management</text>
+  <rect x="92" y="246" width="196" height="156" rx="16" fill="#171717"/>
+  <circle cx="130" cy="286" r="18" fill="#E63946"/>
+  <text x="112" y="334" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="700">Service Booking</text>
+  <text x="112" y="358" fill="#A3A3A3" font-family="Arial, sans-serif" font-size="13">Instant Slot Scheduling</text>
+  <rect x="304" y="246" width="196" height="156" rx="16" fill="#F8F8F8" stroke="#EEEEEE" stroke-width="2"/>
+  <circle cx="342" cy="286" r="18" fill="#171717"/>
+  <text x="324" y="334" fill="#171717" font-family="Arial, sans-serif" font-size="16" font-weight="700">Worker Portal</text>
+  <text x="324" y="358" fill="#525252" font-family="Arial, sans-serif" font-size="13">Verified Local Pros</text>
+  <rect x="516" y="246" width="192" height="156" rx="16" fill="#E63946"/>
+  <circle cx="554" cy="286" r="18" fill="#FFFFFF"/>
+  <text x="536" y="334" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="700">Admin Hub</text>
+  <text x="536" y="358" fill="#FFE4E6" font-family="Arial, sans-serif" font-size="13">Rates &amp; Operations</text>
+</svg>

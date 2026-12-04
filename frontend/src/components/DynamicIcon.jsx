@@ -1,0 +1,56 @@
+import {
+  Code2,
+  Palette,
+  Braces,
+  Atom,
+  Layout,
+  Wind,
+  Smartphone,
+  Server,
+  Cpu,
+  Network,
+  ShieldCheck,
+  Database,
+  Table2,
+  GitBranch,
+  Github,
+  Terminal,
+  Send,
+  Triangle,
+  Cloud,
+  Layers,
+  ShoppingBag,
+  Wrench,
+  Sparkles,
+} from 'lucide-react';
+
+const ICON_MAP = {
+  code: Code2,
+  palette: Palette,
+  braces: Braces,
+  atom: Atom,
+  layout: Layout,
+  wind: Wind,
+  smartphone: Smartphone,
+  server: Server,
+  cpu: Cpu,
+  network: Network,
+  shield: ShieldCheck,
+  database: Database,
+  table: Table2,
+  'git-branch': GitBranch,
+  github: Github,
+  terminal: Terminal,
+  send: Send,
+  triangle: Triangle,
+  cloud: Cloud,
+  layers: Layers,
+  'shopping-bag': ShoppingBag,
+  wrench: Wrench,
+  sparkles: Sparkles,
+};
+
+export default function DynamicIcon({ name = 'code', className = 'h-5 w-5' }) {
+  const Icon = ICON_MAP[name] || Code2;
+  return <Icon className={className} />;
+}

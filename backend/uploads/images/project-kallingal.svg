@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#171717"/>
+  <path d="M0 370 Q400 290 800 370 L800 500 L0 500 Z" fill="#C1121F" fill-opacity="0.22"/>
+  <rect x="60" y="56" width="680" height="388" rx="24" fill="#202020" stroke="#333333" stroke-width="2"/>
+  <rect x="96" y="92" width="150" height="28" rx="14" fill="#E63946"/>
+  <text x="171" y="111" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1">FLEET SYSTEM</text>
+  <text x="96" y="176" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="38" font-weight="800">Kallingal Rental Cars</text>
+  <text x="96" y="212" fill="#D4D4D4" font-family="Arial, sans-serif" font-size="18">Dynamic Vehicle Management &amp; Booking System</text>
+  <rect x="96" y="252" width="608" height="150" rx="18" fill="#FFFFFF"/>
+  <path d="M170 344 L205 304 L305 304 L348 336 L380 340 L380 358 L164 358 Z" fill="#E63946"/>
+  <circle cx="210" cy="360" r="18" fill="#171717"/>
+  <circle cx="210" cy="360" r="7" fill="#FFFFFF"/>
+  <circle cx="332" cy="360" r="18" fill="#171717"/>
+  <circle cx="332" cy="360" r="7" fill="#FFFFFF"/>
+  <rect x="430" y="282" width="236" height="22" rx="6" fill="#171717"/>
+  <rect x="430" y="318" width="180" height="14" rx="5" fill="#737373"/>
+  <rect x="430" y="348" width="120" height="28" rx="8" fill="#E63946"/>
+  <text x="490" y="366" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">BOOK NOW</text>
+</svg>

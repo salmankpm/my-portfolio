@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#171717"/>
+  <circle cx="670" cy="110" r="190" fill="#E63946" fill-opacity="0.18"/>
+  <circle cx="140" cy="430" r="150" fill="#C1121F" fill-opacity="0.22"/>
+  <rect x="64" y="56" width="672" height="388" rx="24" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <rect x="96" y="92" width="120" height="28" rx="14" fill="#E63946"/>
+  <text x="156" y="111" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">MERN STORE</text>
+  <text x="96" y="180" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="44" font-weight="800">I CLOUDS</text>
+  <text x="96" y="216" fill="#D4D4D4" font-family="Arial, sans-serif" font-size="19">E-Commerce Clothing Platform</text>
+  <rect x="96" y="258" width="180" height="140" rx="16" fill="#FFFFFF"/>
+  <rect x="114" y="276" width="144" height="72" rx="10" fill="#F8F8F8"/>
+  <path d="M164 294 L186 286 L208 294 L216 312 L202 318 L200 338 L172 338 L170 318 L156 312 Z" fill="#E63946"/>
+  <rect x="114" y="362" width="84" height="10" rx="5" fill="#171717"/>
+  <rect x="114" y="378" width="54" height="8" rx="4" fill="#E63946"/>
+  <rect x="296" y="258" width="180" height="140" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <rect x="314" y="276" width="144" height="72" rx="10" fill="#262626"/>
+  <rect x="314" y="362" width="96" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="314" y="378" width="60" height="8" rx="4" fill="#E63946"/>
+  <rect x="496" y="258" width="208" height="140" rx="16" fill="#E63946" fill-opacity="0.14" stroke="#E63946" stroke-opacity="0.5"/>
+  <text x="520" y="302" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="700">STACK</text>
+  <text x="520" y="330" fill="#FCA5A5" font-family="Arial, sans-serif" font-size="14">React • Node • Express</text>
+  <text x="520" y="354" fill="#FCA5A5" font-family="Arial, sans-serif" font-size="14">MongoDB • Cart API</text>
+</svg>
