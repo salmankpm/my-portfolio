@@ -29,6 +29,8 @@ const app = express();
 app.set('trust proxy', 1);
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://salmank.in',
+  'https://www.salmank.in',
   'https://my-portfolio-frontend-vzr9.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
