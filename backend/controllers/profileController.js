@@ -1,7 +1,7 @@
 const Profile = require('../models/Profile');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
-const { safeDeleteUploadedFile } = require('../utils/fileHelper');
+const { persistUploadedFile, safeDeleteUploadedFile } = require('../utils/fileHelper');
 
 // GET /api/profile
 const getProfile = asyncHandler(async (req, res) => {
@@ -64,7 +64,7 @@ const uploadProfileImage = asyncHandler(async (req, res) => {
   if (!profile) profile = new Profile({ shortIntro: 'Developer', biography: 'Developer' });
 
   safeDeleteUploadedFile(profile.profileImageUrl);
-  profile.profileImageUrl = `/uploads/images/${req.file.filename}`;
+  profile.profileImageUrl = await persistUploadedFile(req.file, 'images');
   await profile.save();
 
   res.json({
@@ -100,7 +100,7 @@ const uploadResumeFile = asyncHandler(async (req, res) => {
   if (!profile) profile = new Profile({ shortIntro: 'Developer', biography: 'Developer' });
 
   safeDeleteUploadedFile(profile.resumeUrl);
-  profile.resumeUrl = `/uploads/resumes/${req.file.filename}`;
+  profile.resumeUrl = await persistUploadedFile(req.file, 'resumes');
   profile.resumeFileName = req.file.originalname;
   await profile.save();
 

@@ -2,6 +2,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const ApiError = require('../utils/ApiError');
+const env = require('../config/env');
 
 const ensureDir = (dirPath) => {
   if (!fs.existsSync(dirPath)) {
@@ -9,11 +10,20 @@ const ensureDir = (dirPath) => {
   }
 };
 
-const uploadsRoot = path.resolve(__dirname, '..', 'uploads');
+const uploadsRoot = env.isServerless
+  ? path.join('/tmp', 'uploads')
+  : path.resolve(__dirname, '..', 'uploads');
 const imageDir = path.join(uploadsRoot, 'images');
 const resumeDir = path.join(uploadsRoot, 'resumes');
-ensureDir(imageDir);
-ensureDir(resumeDir);
+
+if (!env.isServerless) {
+  try {
+    ensureDir(imageDir);
+    ensureDir(resumeDir);
+  } catch (err) {
+    console.warn('Could not create upload directories:', err.message);
+  }
+}
 
 const sanitizeFilename = (originalName) => {
   const ext = path.extname(originalName).toLowerCase();
@@ -26,25 +36,29 @@ const sanitizeFilename = (originalName) => {
   return `${base || 'file'}-${Date.now()}-${Math.round(Math.random() * 1e6)}${ext}`;
 };
 
-const imageStorage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    ensureDir(imageDir);
-    cb(null, imageDir);
-  },
-  filename: (req, file, cb) => {
-    cb(null, sanitizeFilename(file.originalname));
-  },
-});
+const imageStorage = env.isServerless
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (req, file, cb) => {
+        ensureDir(imageDir);
+        cb(null, imageDir);
+      },
+      filename: (req, file, cb) => {
+        cb(null, sanitizeFilename(file.originalname));
+      },
+    });
 
-const resumeStorage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    ensureDir(resumeDir);
-    cb(null, resumeDir);
-  },
-  filename: (req, file, cb) => {
-    cb(null, sanitizeFilename(file.originalname));
-  },
-});
+const resumeStorage = env.isServerless
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (req, file, cb) => {
+        ensureDir(resumeDir);
+        cb(null, resumeDir);
+      },
+      filename: (req, file, cb) => {
+        cb(null, sanitizeFilename(file.originalname));
+      },
+    });
 
 const imageFileFilter = (req, file, cb) => {
   const allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
@@ -82,4 +96,5 @@ module.exports = {
   uploadImage,
   uploadResume,
   uploadsRoot,
+  sanitizeFilename,
 };

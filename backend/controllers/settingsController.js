@@ -1,7 +1,7 @@
 const SiteSettings = require('../models/SiteSettings');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
-const { safeDeleteUploadedFile } = require('../utils/fileHelper');
+const { persistUploadedFile, safeDeleteUploadedFile } = require('../utils/fileHelper');
 
 // GET /api/settings
 const getSettings = asyncHandler(async (req, res) => {
@@ -53,7 +53,7 @@ const uploadOgImage = asyncHandler(async (req, res) => {
   let settings = await SiteSettings.findOne();
   if (!settings) settings = new SiteSettings();
   safeDeleteUploadedFile(settings.ogImageUrl);
-  settings.ogImageUrl = `/uploads/images/${req.file.filename}`;
+  settings.ogImageUrl = await persistUploadedFile(req.file, 'images');
   await settings.save();
 
   res.json({

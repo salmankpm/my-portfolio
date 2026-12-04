@@ -2,10 +2,14 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
+const mongoose = require('mongoose');
 const path = require('path');
 
 const env = require('./config/env');
+const connectDB = require('./config/db');
+const { seedInitialPortfolioData } = require('./utils/seedData');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const UploadAsset = require('./models/UploadAsset');
 
 const authRoutes = require('./routes/authRoutes');
 const portfolioRoutes = require('./routes/portfolioRoutes');
@@ -21,9 +25,12 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 
 const app = express();
 
+// Trust Vercel / reverse proxy headers for rate limiting & secure cookies
+app.set('trust proxy', 1);
+
 const allowedOrigins = env.clientUrl
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(
@@ -35,7 +42,11 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes('*')) {
+        return callback(null, true);
+      }
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
       return callback(null, false);
@@ -48,19 +59,80 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(cookieParser());
 
-// Static uploads directory
-app.use('/uploads', express.static(path.resolve(__dirname, 'uploads')));
+// Ensure MongoDB connection & initial seed on serverless cold starts
+let seedPromise = null;
+const ensureDbMiddleware = async (req, res, next) => {
+  try {
+    await connectDB();
+    const cache = globalThis._mongooseCache;
+    if (cache && !cache.seeded) {
+      if (!seedPromise) {
+        seedPromise = seedInitialPortfolioData()
+          .then(() => {
+            cache.seeded = true;
+          })
+          .catch((err) => {
+            seedPromise = null;
+            console.error('Seed warning:', err.message);
+          });
+      }
+      await seedPromise;
+    }
+    return next();
+  } catch (err) {
+    return next(err);
+  }
+};
+
+// Root status route (prevents 404 when visiting deployment root)
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    name: 'Salman Faris Portfolio API',
+    status: 'ok',
+    endpoints: {
+      health: '/api/health',
+      portfolio: '/api/portfolio',
+    },
+  });
+});
 
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
     status: 'ok',
+    dbState: mongoose.connection.readyState,
+    hasMongoUri: Boolean(env.mongoUri),
     timestamp: new Date().toISOString(),
   });
 });
 
-// API routes
+// Serve MongoDB-persisted uploaded files (used on serverless deployments)
+app.get('/uploads/assets/:id/:filename?', ensureDbMiddleware, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!/^[0-9a-fA-F]{24}$/.test(id)) {
+      return res.status(404).json({ success: false, message: 'Asset not found.' });
+    }
+    const asset = await UploadAsset.findById(id).lean();
+    if (!asset) {
+      return res.status(404).json({ success: false, message: 'Asset not found.' });
+    }
+    res.setHeader('Content-Type', asset.mimeType);
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    const buf = Buffer.isBuffer(asset.data) ? asset.data : Buffer.from(asset.data.buffer || asset.data);
+    return res.send(buf);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// Static uploads directory (for bundled project SVGs & local disk uploads)
+app.use('/uploads', express.static(path.resolve(__dirname, 'uploads')));
+
+// API routes (ensure DB connection first)
+app.use('/api', ensureDbMiddleware);
 app.use('/api/auth', authRoutes);
 app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/profile', profileRoutes);

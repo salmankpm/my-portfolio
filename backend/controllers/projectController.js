@@ -1,6 +1,7 @@
 const Project = require('../models/Project');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
+const { persistUploadedFile } = require('../utils/fileHelper');
 
 const slugify = (text) =>
   text
@@ -183,12 +184,11 @@ const uploadProjectThumbnail = asyncHandler(async (req, res) => {
   if (!req.file) {
     throw new ApiError(400, 'Please upload a project thumbnail image.');
   }
+  const url = await persistUploadedFile(req.file, 'images');
   res.json({
     success: true,
     message: 'Thumbnail uploaded.',
-    data: {
-      url: `/uploads/images/${req.file.filename}`,
-    },
+    data: { url },
   });
 });
 
