@@ -223,7 +223,7 @@ export default function ContactSection({ profile, settings }) {
                         type="text"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="John Doe"
+                        placeholder="salman"
                         className={`w-full rounded-2xl border px-4 py-3 text-sm outline-none transition-colors ${
                           errors.name
                             ? 'border-primary bg-red-50/30'
@@ -242,7 +242,7 @@ export default function ContactSection({ profile, settings }) {
                         type="email"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="john@example.com"
+                        placeholder="salman@example.com"
                         className={`w-full rounded-2xl border px-4 py-3 text-sm outline-none transition-colors ${
                           errors.email
                             ? 'border-primary bg-red-50/30'
