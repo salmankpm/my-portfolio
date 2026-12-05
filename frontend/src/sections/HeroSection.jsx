@@ -38,7 +38,8 @@ export default function HeroSection({ profile, settings }) {
   }, [roles.length]);
 
   const handleMouseMove = (e) => {
-    if (prefersReduced) return;
+    const isCoarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+    if (prefersReduced || isCoarse) return;
     const { innerWidth, innerHeight } = window;
     const nx = (e.clientX / innerWidth - 0.5) * 2;
     const ny = (e.clientY / innerHeight - 0.5) * 2;
@@ -59,12 +60,12 @@ export default function HeroSection({ profile, settings }) {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-white"
+      className="relative min-h-screen flex items-center pt-24 pb-12 sm:pt-28 sm:pb-16 overflow-hidden bg-white"
     >
       {/* Subtle Grid & Mouse-Following Glow */}
       <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60" />
       <div
-        className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[520px] rounded-full bg-primary/10 blur-[110px]"
+        className="pointer-events-none absolute -top-24 right-[-10%] h-64 w-64 sm:h-[520px] sm:w-[520px] rounded-full bg-primary/10 blur-[80px] sm:blur-[110px]"
         style={{
           transform: show3D
             ? `translate3d(${mouseOffset.x * 24}px, ${mouseOffset.y * 24}px, 0)`
@@ -73,7 +74,7 @@ export default function HeroSection({ profile, settings }) {
         }}
       />
       <div
-        className="pointer-events-none absolute bottom-[-10%] left-[-8%] h-[420px] w-[420px] rounded-full bg-deepRed/10 blur-[100px]"
+        className="pointer-events-none absolute bottom-[-10%] left-[-8%] h-56 w-56 sm:h-[420px] sm:w-[420px] rounded-full bg-deepRed/10 blur-[80px] sm:blur-[100px]"
         style={{
           transform: show3D
             ? `translate3d(${mouseOffset.x * -18}px, ${mouseOffset.y * -18}px, 0)`
@@ -83,16 +84,16 @@ export default function HeroSection({ profile, settings }) {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Content */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-deepRed"
+              className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-deepRed"
             >
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
@@ -110,7 +111,7 @@ export default function HeroSection({ profile, settings }) {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 }}
-                className="font-grotesk text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-primary"
+                className="font-grotesk text-xs sm:text-base font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-primary break-words"
               >
                 {profile?.fullName || 'Salman Faris'} — {profile?.role || 'Full Stack MERN Developer'}
               </motion.p>
@@ -119,7 +120,7 @@ export default function HeroSection({ profile, settings }) {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.14 }}
-                className="mt-3 font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.06]"
+                className="mt-2.5 sm:mt-3 font-display text-[clamp(1.85rem,7.2vw,2.65rem)] sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.08] break-words"
               >
                 {(() => {
                   const heading =
@@ -144,10 +145,10 @@ export default function HeroSection({ profile, settings }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22 }}
-              className="flex items-center gap-3 text-lg sm:text-xl font-semibold text-neutral-700 h-9"
+              className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base sm:text-xl font-semibold text-neutral-700 min-h-[2.25rem]"
             >
               <span className="text-neutral-400 font-normal">Crafting as a</span>
-              <div className="relative overflow-hidden h-8 flex items-center">
+              <div className="relative overflow-hidden min-h-[2rem] flex items-center">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={roles[roleIndex]}
@@ -168,7 +169,7 @@ export default function HeroSection({ profile, settings }) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28 }}
-              className="max-w-2xl text-base sm:text-lg leading-relaxed text-neutral-600"
+              className="max-w-2xl text-sm sm:text-lg leading-relaxed text-neutral-600"
             >
               {profile?.shortIntro}
             </motion.p>
@@ -178,12 +179,12 @@ export default function HeroSection({ profile, settings }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.34 }}
-              className="flex flex-wrap items-center gap-3.5 pt-2"
+              className="flex flex-col min-[430px]:flex-row min-[430px]:flex-wrap items-stretch min-[430px]:items-center gap-3 sm:gap-3.5 pt-2"
             >
               <MagneticButton
                 as="a"
                 href="#projects"
-                className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-redGlow hover:bg-deepRed transition-colors"
+                className="inline-flex min-h-[46px] w-full min-[430px]:w-auto items-center justify-center rounded-full bg-primary px-6 sm:px-7 py-3 text-sm font-semibold text-white shadow-redGlow hover:bg-deepRed transition-colors"
               >
                 View Projects
                 <ArrowRight className="h-4 w-4" />
@@ -196,7 +197,7 @@ export default function HeroSection({ profile, settings }) {
                 rel={profile?.resumeUrl ? 'noreferrer' : undefined}
                 download={profile?.resumeUrl ? profile.resumeFileName || 'Salman-Faris-Resume.pdf' : undefined}
                 onClick={handleResumeClick}
-                className="inline-flex items-center justify-center rounded-full border border-charcoal bg-charcoal px-6 py-3.5 text-sm font-semibold text-white hover:bg-neutral-800 transition-colors"
+                className="inline-flex min-h-[46px] w-full min-[430px]:w-auto items-center justify-center rounded-full border border-charcoal bg-charcoal px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-800 transition-colors"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
@@ -205,7 +206,7 @@ export default function HeroSection({ profile, settings }) {
               <MagneticButton
                 as="a"
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-lightGray bg-white px-6 py-3.5 text-sm font-semibold text-charcoal hover:border-primary hover:text-primary transition-colors shadow-soft"
+                className="inline-flex min-h-[46px] w-full min-[430px]:w-auto items-center justify-center rounded-full border border-lightGray bg-white px-6 py-3 text-sm font-semibold text-charcoal hover:border-primary hover:text-primary transition-colors shadow-soft"
               >
                 <Mail className="h-4 w-4" />
                 Contact Me
@@ -278,7 +279,7 @@ export default function HeroSection({ profile, settings }) {
             className="lg:col-span-5 relative flex justify-center"
           >
             <div
-              className="relative w-full max-w-[420px] perspective-1000"
+              className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[420px] perspective-1000"
               style={{
                 transform: show3D
                   ? `perspective(1000px) rotateY(${mouseOffset.x * 6}deg) rotateX(${mouseOffset.y * -6}deg)`
@@ -287,12 +288,12 @@ export default function HeroSection({ profile, settings }) {
               }}
             >
               {/* Decorative Red Layered Card Behind */}
-              <div className="absolute -inset-3 rounded-[34px] bg-gradient-to-br from-primary via-deepRed to-charcoal opacity-15 blur-xl" />
-              <div className="absolute -right-4 -bottom-4 h-full w-full rounded-[32px] border-2 border-primary/25 bg-softBg" />
+              <div className="hidden sm:block absolute -inset-3 rounded-[34px] bg-gradient-to-br from-primary via-deepRed to-charcoal opacity-15 blur-xl" />
+              <div className="hidden sm:block absolute -right-4 -bottom-4 h-full w-full rounded-[32px] border-2 border-primary/25 bg-softBg" />
 
               {/* Main Profile Card */}
-              <div className="relative overflow-hidden rounded-[32px] border border-lightGray bg-white p-3 shadow-card">
-                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[24px] bg-gradient-to-br from-charcoal via-neutral-900 to-deepRed">
+              <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-lightGray bg-white p-2.5 sm:p-3 shadow-card">
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[22px] sm:rounded-[24px] bg-gradient-to-br from-charcoal via-neutral-900 to-deepRed">
                   {profile?.profileImageUrl ? (
                     <img
                       src={resolveMediaUrl(profile.profileImageUrl)}
@@ -300,24 +301,24 @@ export default function HeroSection({ profile, settings }) {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-white relative">
+                    <div className="flex h-full w-full flex-col items-center justify-center p-6 sm:p-8 text-center text-white relative">
                       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(230,57,70,0.45),transparent_55%)]" />
-                      <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl border border-white/20 bg-white/10 backdrop-blur-md shadow-2xl">
-                        <span className="font-display text-5xl font-extrabold tracking-tight text-white">
+                      <div className="relative flex h-20 w-20 sm:h-28 sm:w-28 items-center justify-center rounded-3xl border border-white/20 bg-white/10 backdrop-blur-md shadow-2xl">
+                        <span className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
                           SF
                         </span>
                       </div>
-                      <p className="relative mt-6 font-display text-2xl font-bold tracking-tight">
+                      <p className="relative mt-4 sm:mt-6 font-display text-xl sm:text-2xl font-bold tracking-tight">
                         {profile?.fullName || 'Salman Faris'}
                       </p>
-                      <p className="relative mt-1 text-sm text-red-200 font-medium">
+                      <p className="relative mt-1 text-xs sm:text-sm text-red-200 font-medium">
                         {profile?.role || 'Full Stack MERN Stack Developer'}
                       </p>
-                      <div className="relative mt-6 flex flex-wrap justify-center gap-2">
+                      <div className="relative mt-5 sm:mt-6 flex flex-wrap justify-center gap-1.5 sm:gap-2 pb-14 sm:pb-10">
                         {['MongoDB', 'Express', 'React', 'Node.js'].map((t) => (
                           <span
                             key={t}
-                            className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white/90"
+                            className="rounded-full border border-white/15 bg-white/10 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold text-white/90"
                           >
                             {t}
                           </span>
@@ -327,14 +328,14 @@ export default function HeroSection({ profile, settings }) {
                   )}
 
                   {/* Bottom glass badge */}
-                  <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/20 bg-charcoal/80 px-4 py-3 text-white backdrop-blur-md flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-widest text-red-300 font-semibold">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 rounded-2xl border border-white/20 bg-charcoal/80 px-3.5 py-2.5 sm:px-4 sm:py-3 text-white backdrop-blur-md flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] sm:text-[11px] uppercase tracking-widest text-red-300 font-semibold">
                         Specialization
                       </p>
-                      <p className="text-sm font-bold">MERN Stack Engineering</p>
+                      <p className="text-xs sm:text-sm font-bold truncate">MERN Stack Engineering</p>
                     </div>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white">
+                    <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
                       <Code2 className="h-4 w-4" />
                     </span>
                   </div>
@@ -379,7 +380,7 @@ export default function HeroSection({ profile, settings }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="mt-14 mx-auto flex w-fit flex-col items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-neutral-400 hover:text-primary transition-colors"
+          className="mt-10 lg:mt-14 mx-auto flex w-fit flex-col items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-neutral-400 hover:text-primary transition-colors"
         >
           <span>Scroll Down</span>
           <motion.span

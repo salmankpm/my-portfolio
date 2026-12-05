@@ -20,7 +20,8 @@ export default function MagneticButton({
   const [ripples, setRipples] = useState([]);
 
   const handleMouseMove = (e) => {
-    if (prefersReduced || disabled || !ref.current) return;
+    const isCoarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+    if (prefersReduced || disabled || isCoarse || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);

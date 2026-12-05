@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -39,6 +39,15 @@ export default function AdminLayout() {
 
   const activeLink = ADMIN_LINKS.find((l) => location.pathname.startsWith(l.to));
 
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sidebarOpen]);
+
   const handleLogout = async () => {
     await logout();
     showToast('Logged out successfully.', 'info');
@@ -46,7 +55,7 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen flex bg-softBg text-charcoal">
+    <div className="min-h-screen flex bg-softBg text-charcoal overflow-x-hidden">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -57,7 +66,7 @@ export default function AdminLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-68 w-[268px] bg-white border-r border-lightGray flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-[268px] max-w-[85vw] bg-white border-r border-lightGray flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

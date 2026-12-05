@@ -15,7 +15,7 @@ export default function ServicesSection({ services = [] }) {
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
-      className="relative w-full overflow-hidden rounded-[28px] border border-lightGray bg-white p-6 shadow-card flex flex-col justify-between min-h-[260px]"
+      className="relative w-full overflow-hidden rounded-[28px] border border-lightGray bg-white p-5 sm:p-6 shadow-card flex flex-col justify-between min-h-[260px]"
     >
       <div>
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-3.5 py-1 text-[11px] font-bold text-charcoal shadow-xs">
@@ -23,7 +23,7 @@ export default function ServicesSection({ services = [] }) {
           Services
         </div>
 
-        <h2 className="mt-3 font-display text-2xl font-extrabold text-charcoal tracking-tight">
+        <h2 className="mt-3 font-display text-xl sm:text-2xl font-extrabold text-charcoal tracking-tight">
           What I Offer
         </h2>
       </div>
@@ -33,19 +33,19 @@ export default function ServicesSection({ services = [] }) {
           No active services configured yet.
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
           {services.map((service) => (
             <button
               key={service._id}
               type="button"
               onClick={() => setSelectedService(service)}
               title={service.description}
-              className="group flex flex-col items-center justify-center rounded-2xl border border-lightGray/90 bg-softBg/70 px-2.5 py-3.5 text-center shadow-xs hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-soft transition-all"
+              className="group flex min-h-[84px] flex-col items-center justify-center rounded-2xl border border-lightGray/90 bg-softBg/70 px-2.5 py-3.5 text-center shadow-xs hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-soft transition-all"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-[0_0_16px_rgba(230,57,70,0.18)] group-hover:bg-primary group-hover:text-white transition-colors">
                 <DynamicIcon name={service.iconKey} className="h-4 w-4" />
               </span>
-              <h3 className="mt-2 text-[11px] font-bold text-charcoal leading-tight">
+              <h3 className="mt-2 text-xs sm:text-[11px] font-bold text-charcoal leading-tight">
                 {service.title}
               </h3>
             </button>

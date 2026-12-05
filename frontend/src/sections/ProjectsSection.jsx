@@ -22,23 +22,23 @@ export default function ProjectsSection({ projects = [] }) {
   }, [projects, activeFilter]);
 
   return (
-    <section id="projects" className="py-24 bg-white">
+    <section id="projects" className="py-14 sm:py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6"
         >
           <div>
             <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
               Selected Works
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold text-charcoal">
+            <h2 className="mt-4 font-display text-[clamp(1.65rem,6vw,2.25rem)] lg:text-4xl font-extrabold text-charcoal">
               Featured Projects
             </h2>
-            <p className="mt-2 max-w-xl text-neutral-600">
+            <p className="mt-2 max-w-xl text-sm sm:text-base text-neutral-600">
               Full-stack MERN applications, service marketplaces, and responsive frontend builds stored dynamically in MongoDB.
             </p>
           </div>
@@ -51,7 +51,7 @@ export default function ProjectsSection({ projects = [] }) {
                   key={filter}
                   type="button"
                   onClick={() => setActiveFilter(filter)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                  className={`min-h-[38px] rounded-full px-3.5 sm:px-4 py-2 text-xs font-semibold transition-all ${
                     active
                       ? 'bg-primary text-white shadow-redGlow'
                       : 'border border-lightGray bg-softBg text-neutral-600 hover:border-primary/40 hover:text-primary'
@@ -65,11 +65,11 @@ export default function ProjectsSection({ projects = [] }) {
         </motion.div>
 
         {filteredProjects.length === 0 ? (
-          <div className="mt-12 rounded-3xl border border-dashed border-lightGray bg-softBg p-12 text-center text-neutral-500">
+          <div className="mt-10 sm:mt-12 rounded-3xl border border-dashed border-lightGray bg-softBg p-10 sm:p-12 text-center text-sm text-neutral-500">
             No projects match the selected filter yet.
           </div>
         ) : (
-          <motion.div layout className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <motion.div layout className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
                 <motion.div
@@ -85,7 +85,7 @@ export default function ProjectsSection({ projects = [] }) {
                       {/* Thumbnail with Zoom */}
                       <div
                         onClick={() => setSelectedProject(project)}
-                        className="relative h-52 w-full cursor-pointer overflow-hidden bg-softBg border-b border-lightGray"
+                        className="relative h-44 sm:h-52 w-full cursor-pointer overflow-hidden bg-softBg border-b border-lightGray"
                       >
                         {project.thumbnailUrl ? (
                           <img
@@ -116,7 +116,7 @@ export default function ProjectsSection({ projects = [] }) {
                       </div>
 
                       {/* Card Body */}
-                      <div className="flex flex-1 flex-col justify-between p-6">
+                      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                         <div>
                           <h3
                             onClick={() => setSelectedProject(project)}
@@ -157,9 +157,9 @@ export default function ProjectsSection({ projects = [] }) {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="GitHub Repository"
-                                className="flex h-8 w-8 items-center justify-center rounded-full border border-lightGray bg-softBg text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white transition-colors"
+                                className="flex h-9 w-9 items-center justify-center rounded-full border border-lightGray bg-softBg text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white transition-colors"
                               >
-                                <Github className="h-3.5 w-3.5" />
+                                <Github className="h-4 w-4" />
                               </a>
                             )}
                             {project.liveUrl && (
@@ -168,9 +168,9 @@ export default function ProjectsSection({ projects = [] }) {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="Live Demo"
-                                className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors"
+                                className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors"
                               >
-                                <ExternalLink className="h-3.5 w-3.5" />
+                                <ExternalLink className="h-4 w-4" />
                               </a>
                             )}
                           </div>

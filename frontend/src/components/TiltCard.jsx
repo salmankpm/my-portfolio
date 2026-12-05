@@ -8,8 +8,11 @@ export default function TiltCard({ children, className = '', maxTilt = 7 }) {
     'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)'
   );
 
+  const isTouchDevice = () =>
+    typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+
   const handleMouseMove = (e) => {
-    if (prefersReduced || !cardRef.current) return;
+    if (prefersReduced || isTouchDevice() || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;

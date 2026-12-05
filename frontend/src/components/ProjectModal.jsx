@@ -33,18 +33,18 @@ export default function ProjectModal({ project, onClose }) {
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-lightGray my-auto"
+            className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl border border-lightGray my-auto"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-charcoal shadow-md backdrop-blur hover:bg-primary hover:text-white transition-colors"
+              className="absolute right-3.5 top-3.5 sm:right-4 sm:top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-md backdrop-blur hover:bg-primary hover:text-white transition-colors"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative h-56 sm:h-72 w-full bg-softBg overflow-hidden border-b border-lightGray">
+            <div className="relative h-44 sm:h-72 w-full shrink-0 bg-softBg overflow-hidden border-b border-lightGray">
               {project.thumbnailUrl ? (
                 <img
                   src={resolveMediaUrl(project.thumbnailUrl)}
@@ -66,9 +66,9 @@ export default function ProjectModal({ project, onClose }) {
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 max-h-[60vh] overflow-y-auto">
-              <h2 className="text-2xl sm:text-3xl font-bold text-charcoal">{project.title}</h2>
-              <p className="mt-3 text-base leading-relaxed text-neutral-600">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-8">
+              <h2 className="text-xl sm:text-3xl font-bold text-charcoal">{project.title}</h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-neutral-600">
                 {project.description}
               </p>
 

@@ -198,8 +198,8 @@ export default function AdminSkillsPage() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-lightGray">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-3 sm:p-4 overflow-y-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white p-5 sm:p-7 shadow-2xl border border-lightGray my-auto">
             <div className="flex items-center justify-between pb-4 border-b border-lightGray">
               <h3 className="font-display text-lg font-bold text-charcoal">
                 {editingId ? 'Edit Skill' : 'Add Skill'}
@@ -227,7 +227,7 @@ export default function AdminSkillsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                     Category

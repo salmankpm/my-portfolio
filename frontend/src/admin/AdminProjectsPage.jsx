@@ -241,7 +241,7 @@ export default function AdminProjectsPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 self-end sm:self-center">
+              <div className="flex flex-wrap items-center justify-end gap-1.5 w-full sm:w-auto self-end sm:self-center">
                 {proj.githubUrl && (
                   <a
                     href={proj.githubUrl}
@@ -306,9 +306,9 @@ export default function AdminProjectsPage() {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-lightGray my-auto max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-lightGray">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+          <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl border border-lightGray my-auto">
+            <div className="flex items-center justify-between p-5 sm:px-8 sm:pt-7 pb-4 border-b border-lightGray shrink-0">
               <h3 className="font-display text-lg font-bold text-charcoal">
                 {editingId ? 'Edit Project' : 'Create Project'}
               </h3>
@@ -321,7 +321,7 @@ export default function AdminProjectsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-8 pt-5 space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                   Title *
@@ -422,15 +422,15 @@ export default function AdminProjectsPage() {
                 <label className="block text-xs font-bold uppercase text-neutral-600 mb-1">
                   Thumbnail Image
                 </label>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <input
                     type="text"
                     value={form.thumbnailUrl}
                     onChange={(e) => setForm({ ...form, thumbnailUrl: e.target.value })}
                     placeholder="/uploads/images/... or https://..."
-                    className="flex-1 rounded-2xl border border-lightGray bg-softBg px-4 py-2.5 text-sm outline-none focus:border-primary focus:bg-white"
+                    className="w-full sm:flex-1 rounded-2xl border border-lightGray bg-softBg px-4 py-2.5 text-sm outline-none focus:border-primary focus:bg-white"
                   />
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-charcoal px-4 py-2.5 text-xs font-semibold text-white hover:bg-primary transition-colors">
+                  <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-charcoal px-4 py-2.5 text-xs font-semibold text-white hover:bg-primary transition-colors">
                     <Upload className="h-3.5 w-3.5" />
                     {uploadingThumb ? 'Uploading...' : 'Upload Image'}
                     <input type="file" accept="image/*" onChange={handleThumbUpload} className="hidden" />
@@ -475,18 +475,18 @@ export default function AdminProjectsPage() {
                 Mark as Featured Project
               </label>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-lightGray">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4 border-t border-lightGray">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-full border border-lightGray px-5 py-2.5 text-xs font-semibold text-neutral-600"
+                  className="w-full sm:w-auto rounded-full border border-lightGray px-5 py-2.5 text-xs font-semibold text-neutral-600"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-white shadow-redGlow hover:bg-deepRed disabled:opacity-60"
+                  className="w-full sm:w-auto rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-white shadow-redGlow hover:bg-deepRed disabled:opacity-60"
                 >
                   {saving ? 'Saving...' : editingId ? 'Update Project' : 'Create Project'}
                 </button>

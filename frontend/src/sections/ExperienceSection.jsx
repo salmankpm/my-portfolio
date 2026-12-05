@@ -14,7 +14,7 @@ export default function ExperienceSection({ experiences = [] }) {
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
-      className="relative w-full overflow-hidden rounded-[28px] border border-lightGray bg-white p-6 shadow-card flex flex-col justify-between min-h-[260px]"
+      className="relative w-full overflow-hidden rounded-[28px] border border-lightGray bg-white p-5 sm:p-6 shadow-card flex flex-col justify-between min-h-[260px]"
     >
       <div>
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-3.5 py-1 text-[11px] font-bold text-charcoal shadow-xs">
@@ -22,7 +22,7 @@ export default function ExperienceSection({ experiences = [] }) {
           Experience
         </div>
 
-        <h2 className="mt-3 font-display text-2xl font-extrabold text-charcoal tracking-tight">
+        <h2 className="mt-3 font-display text-xl sm:text-2xl font-extrabold text-charcoal tracking-tight">
           My Professional Journey
         </h2>
       </div>
@@ -30,25 +30,25 @@ export default function ExperienceSection({ experiences = [] }) {
       {experiences.length === 0 ? (
         <p className="mt-6 text-xs text-neutral-500">No experience entries configured yet.</p>
       ) : (
-        <div className="mt-5 flex items-center justify-between gap-4">
+        <div className="mt-5 flex flex-col-reverse min-[400px]:flex-row items-start min-[400px]:items-center justify-between gap-4">
           {/* Left Timeline */}
-          <div className="relative pl-5 border-l-2 border-primary/25 space-y-4 flex-1 min-w-0">
+          <div className="relative w-full pl-5 border-l-2 border-primary/25 space-y-4 flex-1 min-w-0">
             {experiences.map((exp) => (
               <button
                 key={exp._id}
                 type="button"
                 onClick={() => setSelectedExp(exp)}
-                className="group w-full text-left relative focus:outline-none"
+                className="group w-full min-h-[44px] text-left relative focus:outline-none"
               >
                 <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-primary/15 group-hover:scale-125 transition-transform" />
-                <div className="flex items-center gap-1">
-                  <h3 className="font-display text-sm font-bold text-charcoal group-hover:text-primary transition-colors truncate">
+                <div className="flex items-start gap-1">
+                  <h3 className="font-display text-sm font-bold text-charcoal group-hover:text-primary transition-colors break-words">
                     {exp.company}
                     {exp.location ? ` – ${exp.location}` : ''}
                   </h3>
-                  <ChevronRight className="h-3.5 w-3.5 text-neutral-400 group-hover:translate-x-0.5 group-hover:text-primary transition-all shrink-0" />
+                  <ChevronRight className="mt-0.5 h-3.5 w-3.5 text-neutral-400 group-hover:translate-x-0.5 group-hover:text-primary transition-all shrink-0" />
                 </div>
-                <p className="text-xs font-medium text-neutral-600 mt-0.5 truncate">
+                <p className="text-xs font-medium text-neutral-600 mt-0.5 break-words">
                   {exp.position}
                 </p>
                 <p className="text-[11px] font-semibold text-neutral-500 mt-0.5">
@@ -59,7 +59,7 @@ export default function ExperienceSection({ experiences = [] }) {
           </div>
 
           {/* Right 3D Briefcase Artwork */}
-          <div className="shrink-0 w-28 sm:w-32">
+          <div className="shrink-0 w-24 min-[400px]:w-28 sm:w-32 self-end min-[400px]:self-center">
             <img
               src={briefcaseImg}
               alt="Experience briefcase"

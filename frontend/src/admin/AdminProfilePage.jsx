@@ -184,7 +184,7 @@ export default function AdminProfilePage() {
     <div className="space-y-6">
       {/* Media Uploads: Avatar & Resume */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-3xl border border-lightGray bg-white p-6 shadow-soft flex items-center gap-5">
+        <div className="rounded-3xl border border-lightGray bg-white p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
           <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-charcoal text-white flex items-center justify-center font-display text-2xl font-bold">
             {form.profileImageUrl ? (
               <img
@@ -219,8 +219,8 @@ export default function AdminProfilePage() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-lightGray bg-white p-6 shadow-soft flex items-center justify-between gap-4">
-          <div className="min-w-0">
+        <div className="rounded-3xl border border-lightGray bg-white p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="min-w-0 w-full">
             <h2 className="font-display text-base font-bold text-charcoal flex items-center gap-2">
               <FileText className="h-4 w-4 text-primary" />
               Resume PDF
@@ -257,9 +257,9 @@ export default function AdminProfilePage() {
       {/* Main Profile Form */}
       <form
         onSubmit={handleSaveProfile}
-        className="rounded-3xl border border-lightGray bg-white p-6 sm:p-8 shadow-soft space-y-6"
+        className="rounded-3xl border border-lightGray bg-white p-5 sm:p-8 shadow-soft space-y-6"
       >
-        <div className="flex items-center justify-between border-b border-lightGray pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-lightGray pb-4">
           <div className="flex items-center gap-2.5">
             <UserCheck className="h-5 w-5 text-primary" />
             <h2 className="font-display text-lg font-bold text-charcoal">

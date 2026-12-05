@@ -14,23 +14,23 @@ export default function SkillsSection({ skills = [] }) {
   }, [skills, activeCategory]);
 
   return (
-    <section id="skills" className="py-24 bg-white">
+    <section id="skills" className="py-14 sm:py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6"
         >
           <div>
             <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
               Technical Arsenal
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold text-charcoal">
+            <h2 className="mt-4 font-display text-[clamp(1.65rem,6vw,2.25rem)] lg:text-4xl font-extrabold text-charcoal">
               Skills &amp; Technologies
             </h2>
-            <p className="mt-2 max-w-xl text-neutral-600">
+            <p className="mt-2 max-w-xl text-sm sm:text-base text-neutral-600">
               Technologies I use to design, architect, and ship modern full-stack web applications.
             </p>
           </div>
@@ -43,7 +43,7 @@ export default function SkillsSection({ skills = [] }) {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                  className={`min-h-[38px] rounded-full px-3.5 sm:px-4 py-2 text-xs font-semibold transition-all ${
                     isActive
                       ? 'bg-primary text-white shadow-redGlow'
                       : 'border border-lightGray bg-softBg text-neutral-600 hover:border-primary/40 hover:text-primary'
@@ -57,13 +57,13 @@ export default function SkillsSection({ skills = [] }) {
         </motion.div>
 
         {filteredSkills.length === 0 ? (
-          <div className="mt-12 rounded-3xl border border-dashed border-lightGray bg-softBg p-12 text-center text-neutral-500">
+          <div className="mt-10 sm:mt-12 rounded-3xl border border-dashed border-lightGray bg-softBg p-10 sm:p-12 text-center text-sm text-neutral-500">
             No skills added in this category yet.
           </div>
         ) : (
           <motion.div
             layout
-            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+            className="mt-8 sm:mt-12 grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
           >
             <AnimatePresence mode="popLayout">
               {filteredSkills.map((skill) => {

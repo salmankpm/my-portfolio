@@ -61,7 +61,7 @@ export default function HomePage() {
       <ProjectsSection projects={projects} />
 
       {/* 3-Column Bento Row: Experience + Services + CTA Stats */}
-      <section className="py-16 bg-softBg border-y border-lightGray">
+      <section className="py-12 sm:py-16 bg-softBg border-y border-lightGray">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-4 flex">

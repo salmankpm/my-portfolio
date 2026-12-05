@@ -59,7 +59,7 @@ export default function AdminMessagesPage() {
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {['all', 'unread', 'read'].map((f) => (
             <button
               key={f}
@@ -88,16 +88,16 @@ export default function AdminMessagesPage() {
           {messages.map((msg) => (
             <div
               key={msg._id}
-              className={`rounded-3xl border p-6 shadow-soft transition-colors ${
+              className={`rounded-3xl border p-5 sm:p-6 shadow-soft transition-colors ${
                 msg.isRead
                   ? 'border-lightGray bg-white'
                   : 'border-primary/35 bg-white ring-1 ring-primary/10'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-base font-bold text-charcoal">
+                    <h3 className="font-display text-base font-bold text-charcoal break-words">
                       {msg.subject}
                     </h3>
                     {!msg.isRead && (
@@ -106,7 +106,7 @@ export default function AdminMessagesPage() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs font-semibold text-neutral-600">
+                  <p className="mt-1 text-xs font-semibold text-neutral-600 break-all">
                     From: <span className="text-charcoal">{msg.name}</span> ({msg.email})
                   </p>
                   <p className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-400">

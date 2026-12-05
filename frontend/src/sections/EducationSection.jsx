@@ -4,7 +4,7 @@ import { fadeUp, viewportOnce } from '../animations/motionVariants';
 
 export default function EducationSection({ education = [] }) {
   return (
-    <section id="education" className="py-24 bg-white">
+    <section id="education" className="py-14 sm:py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
@@ -16,23 +16,23 @@ export default function EducationSection({ education = [] }) {
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
             Academic &amp; Technical Journey
           </span>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold text-charcoal">
+          <h2 className="mt-4 font-display text-[clamp(1.65rem,6vw,2.25rem)] lg:text-4xl font-extrabold text-charcoal">
             Education &amp; Certifications
           </h2>
-          <p className="mt-2 text-neutral-600">
+          <p className="mt-2 text-sm sm:text-base text-neutral-600">
             Foundational degree studies paired with focused full-stack web engineering training.
           </p>
         </motion.div>
 
         {education.length === 0 ? (
-          <div className="mt-12 rounded-3xl border border-dashed border-lightGray bg-softBg p-10 text-center text-neutral-500">
+          <div className="mt-10 sm:mt-12 rounded-3xl border border-dashed border-lightGray bg-softBg p-10 text-center text-sm text-neutral-500">
             No education or certification entries added yet.
           </div>
         ) : (
-          <div className="relative mt-14 pl-8 sm:pl-12">
+          <div className="relative mt-10 sm:mt-14 pl-8 sm:pl-12">
             <div className="absolute left-3 sm:left-5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-charcoal via-primary/40 to-lightGray" />
 
-            <div className="space-y-7">
+            <div className="space-y-6 sm:space-y-7">
               {education.map((edu, index) => {
                 const isTraining = edu.type === 'Training' || edu.type === 'Certification';
                 return (
@@ -46,7 +46,7 @@ export default function EducationSection({ education = [] }) {
                     className="relative"
                   >
                     <span
-                      className={`absolute -left-8 sm:-left-10 top-6 flex h-7 w-7 items-center justify-center rounded-full border-4 border-white text-white shadow ${
+                      className={`absolute -left-[33px] sm:-left-[41px] top-6 flex h-7 w-7 items-center justify-center rounded-full border-4 border-white text-white shadow ${
                         isTraining ? 'bg-primary' : 'bg-charcoal'
                       }`}
                     >
@@ -57,7 +57,7 @@ export default function EducationSection({ education = [] }) {
                       )}
                     </span>
 
-                    <div className="rounded-3xl border border-lightGray bg-softBg p-6 sm:p-7 hover:bg-white hover:border-primary/35 hover:shadow-soft transition-all">
+                    <div className="rounded-3xl border border-lightGray bg-softBg p-5 sm:p-7 hover:bg-white hover:border-primary/35 hover:shadow-soft transition-all">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <span

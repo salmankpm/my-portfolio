@@ -3,9 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -14,6 +21,12 @@
     color: #171717;
     background-color: #ffffff;
     overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  img,
+  video {
+    max-width: 100%;
   }
 
   h1,

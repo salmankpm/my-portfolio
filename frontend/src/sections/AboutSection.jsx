@@ -11,7 +11,7 @@ export default function AboutSection({ profile, education = [], experiences = []
   return (
     <section
       id="about"
-      className="relative py-24 bg-[#0A0A0C] border-y border-white/10 overflow-hidden"
+      className="relative py-14 sm:py-20 lg:py-24 bg-[#0A0A0C] border-y border-white/10 overflow-hidden"
     >
       {/* Background Image & Readability Scrim */}
       <div
@@ -19,7 +19,7 @@ export default function AboutSection({ profile, education = [], experiences = []
         className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${aboutBg})` }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08080A]/85 via-[#08080A]/60 to-[#08080A]/45" />
+      <div className="pointer-events-none absolute inset-0 bg-[#08080A]/65 lg:bg-transparent bg-gradient-to-r from-[#08080A]/85 via-[#08080A]/60 to-[#08080A]/45" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -27,19 +27,19 @@ export default function AboutSection({ profile, education = [], experiences = []
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start"
         >
           {/* Left Heading & Bio */}
-          <motion.div variants={fadeUp} className="lg:col-span-6 space-y-6">
+          <motion.div variants={fadeUp} className="lg:col-span-6 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary backdrop-blur-md">
               About Me
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            <h2 className="font-display text-[clamp(1.6rem,5.8vw,2.25rem)] lg:text-4xl font-extrabold text-white leading-tight">
               Driven by Clean Architecture, Creative UI &amp; Impactful Engineering.
             </h2>
 
-            <p className="text-base sm:text-lg leading-relaxed text-neutral-200">
+            <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-neutral-200">
               {profile?.biography}
             </p>
 
@@ -82,8 +82,8 @@ export default function AboutSection({ profile, education = [], experiences = []
           </motion.div>
 
           {/* Right Highlight Cards */}
-          <motion.div variants={fadeUp} custom={0.1} className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="rounded-3xl border border-white/15 bg-white/95 p-6 shadow-card backdrop-blur hover:border-primary/40 transition-colors">
+          <motion.div variants={fadeUp} custom={0.1} className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div className="rounded-3xl border border-white/15 bg-white/95 p-5 sm:p-6 shadow-card backdrop-blur hover:border-primary/40 transition-colors">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <GraduationCap className="h-5 w-5" />
               </span>
@@ -101,7 +101,7 @@ export default function AboutSection({ profile, education = [], experiences = []
               </span>
             </div>
 
-            <div className="rounded-3xl border border-white/15 bg-white/95 p-6 shadow-card backdrop-blur hover:border-primary/40 transition-colors">
+            <div className="rounded-3xl border border-white/15 bg-white/95 p-5 sm:p-6 shadow-card backdrop-blur hover:border-primary/40 transition-colors">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-charcoal text-white">
                 <Award className="h-5 w-5" />
               </span>
@@ -119,7 +119,7 @@ export default function AboutSection({ profile, education = [], experiences = []
               </span>
             </div>
 
-            <div className="rounded-3xl border border-white/15 bg-white/95 p-6 shadow-card backdrop-blur hover:border-primary/40 transition-colors">
+            <div className="rounded-3xl border border-white/15 bg-white/95 p-5 sm:p-6 shadow-card backdrop-blur hover:border-primary/40 transition-colors">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white">
                 <Briefcase className="h-5 w-5" />
               </span>
@@ -137,7 +137,7 @@ export default function AboutSection({ profile, education = [], experiences = []
               </span>
             </div>
 
-            <div className="rounded-3xl border border-white/15 bg-charcoal/90 p-6 text-white shadow-card backdrop-blur">
+            <div className="rounded-3xl border border-white/15 bg-charcoal/90 p-5 sm:p-6 text-white shadow-card backdrop-blur">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-primary">
                 <MapPin className="h-5 w-5" />
               </span>

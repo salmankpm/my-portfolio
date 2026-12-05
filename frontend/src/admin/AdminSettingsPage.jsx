@@ -137,9 +137,9 @@ export default function AdminSettingsPage() {
       {/* SEO & Experience Settings */}
       <form
         onSubmit={handleSaveSettings}
-        className="rounded-3xl border border-lightGray bg-white p-6 sm:p-8 shadow-soft space-y-6"
+        className="rounded-3xl border border-lightGray bg-white p-5 sm:p-8 shadow-soft space-y-6"
       >
-        <div className="flex items-center justify-between border-b border-lightGray pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-lightGray pb-4">
           <div className="flex items-center gap-2.5">
             <Globe className="h-5 w-5 text-primary" />
             <h2 className="font-display text-lg font-bold text-charcoal">

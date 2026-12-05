@@ -59,7 +59,7 @@ export default function ContactSection({ profile, settings }) {
   const socials = profile?.socialLinks || {};
 
   return (
-    <section id="contact" className="py-24 bg-softBg border-t border-lightGray">
+    <section id="contact" className="py-14 sm:py-20 lg:py-24 bg-softBg border-t border-lightGray">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
@@ -71,15 +71,15 @@ export default function ContactSection({ profile, settings }) {
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
             Get In Touch
           </span>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold text-charcoal">
+          <h2 className="mt-4 font-display text-[clamp(1.65rem,6vw,2.25rem)] lg:text-4xl font-extrabold text-charcoal">
             Let&apos;s Build Something Impactful
           </h2>
-          <p className="mt-2 text-neutral-600">
+          <p className="mt-2 text-sm sm:text-base text-neutral-600">
             Have a project idea, full-time opportunity, or collaboration in mind? Send a message directly.
           </p>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Contact Information Column */}
           <motion.div
             variants={fadeUp}
@@ -88,39 +88,39 @@ export default function ContactSection({ profile, settings }) {
             viewport={viewportOnce}
             className="lg:col-span-5 space-y-5"
           >
-            <div className="rounded-3xl bg-charcoal p-7 sm:p-8 text-white shadow-card">
-              <h3 className="font-display text-2xl font-bold">Contact Information</h3>
-              <p className="mt-2 text-sm text-neutral-400">
+            <div className="rounded-3xl bg-charcoal p-6 sm:p-8 text-white shadow-card">
+              <h3 className="font-display text-xl sm:text-2xl font-bold">Contact Information</h3>
+              <p className="mt-2 text-xs sm:text-sm text-neutral-400">
                 Direct channels managed dynamically through the portfolio CMS.
               </p>
 
-              <div className="mt-7 space-y-5">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary">
+              <div className="mt-6 sm:mt-7 space-y-5">
+                <div className="flex items-start gap-3.5 sm:gap-4">
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary">
                     <MapPin className="h-5 w-5" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                       Location
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-white">
+                    <p className="mt-0.5 text-sm font-medium text-white break-words">
                       {profile?.location || 'Koppam, Kerala, India'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary">
+                <div className="flex items-start gap-3.5 sm:gap-4">
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary">
                     <Mail className="h-5 w-5" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                       Email
                     </p>
                     {profile?.email ? (
                       <a
                         href={`mailto:${profile.email}`}
-                        className="mt-0.5 block text-sm font-medium text-white hover:text-primary transition-colors"
+                        className="mt-0.5 block text-sm font-medium text-white hover:text-primary transition-colors break-all"
                       >
                         {profile.email}
                       </a>
@@ -132,18 +132,18 @@ export default function ContactSection({ profile, settings }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary">
+                <div className="flex items-start gap-3.5 sm:gap-4">
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary">
                     <Phone className="h-5 w-5" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                       Phone
                     </p>
                     {profile?.phone ? (
                       <a
                         href={`tel:${profile.phone}`}
-                        className="mt-0.5 block text-sm font-medium text-white hover:text-primary transition-colors"
+                        className="mt-0.5 block text-sm font-medium text-white hover:text-primary transition-colors break-all"
                       >
                         {profile.phone}
                       </a>
@@ -199,7 +199,7 @@ export default function ContactSection({ profile, settings }) {
             viewport={viewportOnce}
             className="lg:col-span-7"
           >
-            <div className="rounded-3xl border border-lightGray bg-white p-6 sm:p-8 shadow-soft">
+            <div className="rounded-3xl border border-lightGray bg-white p-5 sm:p-8 shadow-soft">
               {settings?.contactFormEnabled === false ? (
                 <div className="py-12 text-center text-neutral-500">
                   The contact form is temporarily paused. Please reach out via email or social links.
@@ -298,7 +298,7 @@ export default function ContactSection({ profile, settings }) {
                   <MagneticButton
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-redGlow hover:bg-deepRed disabled:opacity-60 transition-colors"
+                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-redGlow hover:bg-deepRed disabled:opacity-60 transition-colors"
                   >
                     <Send className="h-4 w-4" />
                     {submitting ? 'Sending Message...' : 'Send Message'}
