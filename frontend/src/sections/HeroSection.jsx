@@ -120,7 +120,7 @@ export default function HeroSection({ profile, settings }) {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.14 }}
-                className="mt-2.5 sm:mt-3 font-display text-[clamp(1.85rem,7.2vw,2.65rem)] sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.08] break-words"
+                className="mt-2.5 sm:mt-3 font-display text-[clamp(1.5rem,6.3vw,2.5rem)] sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.1]"
               >
                 {(() => {
                   const heading =
@@ -145,21 +145,23 @@ export default function HeroSection({ profile, settings }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22 }}
-              className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base sm:text-xl font-semibold text-neutral-700 min-h-[2.25rem]"
+              className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-1 min-[420px]:gap-2.5 text-base sm:text-xl font-semibold text-neutral-700"
             >
-              <span className="text-neutral-400 font-normal">Crafting as a</span>
-              <div className="relative overflow-hidden min-h-[2rem] flex items-center">
+              <span className="shrink-0 whitespace-nowrap text-neutral-400 font-normal">
+                Crafting as a
+              </span>
+              <div className="relative overflow-hidden py-0.5 flex items-center min-h-[1.85rem]">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={roles[roleIndex]}
-                    initial={{ y: 18, opacity: 0 }}
+                    initial={{ y: 14, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -18, opacity: 0 }}
-                    transition={{ duration: 0.32 }}
-                    className="inline-flex items-center gap-1.5 font-display font-bold text-primary"
+                    exit={{ y: -14, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="inline-flex items-center gap-1.5 font-display font-bold text-primary leading-snug"
                   >
                     <Sparkles className="h-4 w-4 shrink-0" />
-                    {roles[roleIndex]}
+                    <span>{roles[roleIndex]}</span>
                   </motion.span>
                 </AnimatePresence>
               </div>
